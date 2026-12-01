@@ -56,7 +56,7 @@ docker compose up                 # the released image from Docker Hub
 docker build -t coloa-js .        # an image from the working copy
 ```
 
-`docker-compose.yml` runs `kizmann/coloa-js:latest`, the newest release. The image
+`docker-compose.yml` runs [`kizmann/coloa-js:latest`](https://hub.docker.com/r/kizmann/coloa-js), the newest release. The image
 installs its packages with Bun inside Linux, builds `public/llms.txt` from the docs and
 runs on `node:24-slim`. Stop it with `docker compose stop`: running jobs finish first.
 
@@ -102,7 +102,7 @@ release:
 
 The workflow needs two secrets in the GitHub repository settings: `DOCKERHUB_USERNAME`
 and `DOCKERHUB_TOKEN`, an access token from Docker Hub with read and write rights. The
-image goes to `kizmann/coloa-js` unless the repository variable `DOCKERHUB_IMAGE` names
+image goes to [`kizmann/coloa-js`](https://hub.docker.com/r/kizmann/coloa-js) unless the repository variable `DOCKERHUB_IMAGE` names
 another.
 
 ```bash

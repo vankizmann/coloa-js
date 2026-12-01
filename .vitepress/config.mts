@@ -96,6 +96,15 @@ const nav = [
     {
         text: 'Changelog', link: versions[0].link,
     },
+    {
+        text: 'Docker Hub', link: 'https://hub.docker.com/r/kizmann/coloa-js',
+    },
+];
+
+const socialLinks = [
+    {
+        icon: 'github', link: 'https://github.com/vankizmann/coloa-js',
+    },
 ];
 
 const sidebar = [
@@ -194,6 +203,7 @@ export default defineConfig({
         nav: nav,
         sidebar: sidebar,
         outline: 'deep',
+        socialLinks: socialLinks,
         search: {
             provider: 'local',
         },
