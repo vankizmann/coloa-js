@@ -1,0 +1,42 @@
+{
+    "name": "coloa-js",
+    "version": "1.0.0",
+    "license": "MIT",
+    "type": "module",
+    "private": true,
+    "engines": {
+        "node": ">=24"
+    },
+    "imports": {
+        "#src/*": "./src/*"
+    },
+    "scripts": {
+        "start": "node src/server.ts",
+        "dev": "node --watch src/server.ts",
+        "test": "bun test ./tests",
+        "bench": "node tests/load/run.ts",
+        "performance": "node scripts/performance.ts",
+        "llms": "node scripts/llms.ts",
+        "docs:dev": "vitepress dev",
+        "docs:build": "vitepress build",
+        "docs:preview": "vitepress preview"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "autocannon": "^9.0.0",
+        "typescript": "^5.9.3",
+        "vitepress": "^1.6.4"
+    },
+    "dependencies": {
+        "@fastify/multipart": "^10.1.9",
+        "@fastify/static": "^11.0.0",
+        "@kizmann/pico-js": "^2",
+        "fastify": "^5.12.8",
+        "fastify-plugin": "^6.0.1",
+        "file-type": "^22.3.0",
+        "marked": "^18.4.0",
+        "mupdf": "^1.28.6",
+        "onnxruntime-node": "1.23.2",
+        "sharp": "^0.35.6"
+    }
+}

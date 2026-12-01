@@ -1,0 +1,12 @@
+.DS_Store
+.env
+/.idea
+/node_modules
+/.vitepress/cache
+/.vitepress/dist
+/temp
+/storage
+/tests/fixtures/.generated
+/weights/*.pt
+
+/public/llms.txt

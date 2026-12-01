@@ -1,0 +1,14 @@
+node_modules
+.git
+.idea
+.vitepress
+.docs
+!docs/guide
+!docs/api
+docs
+!docs/guide
+!docs/api
+tests
+storage
+weights/*.pt
+*.log

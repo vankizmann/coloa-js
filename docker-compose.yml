@@ -1,0 +1,15 @@
+services:
+  coloa:
+    # A released image from Docker Hub; replace with "build: ." to build locally.
+    image: kizmann/coloa-js:1
+    container_name: coloa-js
+    restart: always
+    ports:
+      - 8000:8000
+    environment:
+      - APP_URL=http://localhost:8000
+      - WORKERS=4
+    volumes:
+      - ./storage:/data/storage
+    # Lets running jobs finish before Docker stops the container.
+    stop_grace_period: 35s
