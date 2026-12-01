@@ -12,3 +12,5 @@ tests
 storage
 weights/*.pt
 *.log
+
+assets

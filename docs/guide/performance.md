@@ -14,8 +14,10 @@ bun run performance --resmush   # also sends every photo to reSmush.it again
 
 - **Photos:** the 10 photos in `tests/fixtures/set/`, from detailed (mountains, forest,
   city) to simple (portrait and product with a blurred background), each 2400×1600.
-- **Task:** what `/size?size=1920,auto` answers, a 1920 px wide WebP.
-- **Reference:** the source scaled to 1920 px with Lanczos and kept lossless.
+- **Task:** what `/size?size=1280,auto` answers, a 1280 px wide WebP. From the 2400 px
+  sources, compression artefacts hide at 1920 px and show at 1280 px, where each pixel
+  carries more of the photo.
+- **Reference:** the source scaled to 1280 px with Lanczos and kept lossless.
 - **SSIM:** how alike result and reference look, from 0 to 1, on the luminance in 8×8
   blocks at full resolution; 1 is identical. reSmush.it reached 0.988 on these photos.
 - **Detail:** how much fine structure (edges and grain) the result holds against the
@@ -31,32 +33,38 @@ bun run performance --resmush   # also sends every photo to reSmush.it again
 ## Results
 
 <!-- results:start -->
-Measured on 2026-11-30 at quality 91, in one process on the development laptop. coloa-js answers with 1920×1280; the median time per photo was 469 ms.
+Measured on 2026-12-01 at quality 91, in one process on the development laptop. coloa-js answers with 1280×853; the median time per photo was 276 ms.
 
 | | Median size | Average size | Average SSIM | Lowest SSIM | Detail |
 |---|---|---|---|---|---|
-| coloa-js, quality 91 | 403 KB | 512 KB | 0.9882 | 0.9829 | 126 % |
-| reSmush.it | 511 KB | 603 KB | 0.9882 | 0.9824 | 125 % |
+| coloa-js, quality 91 | 195 KB | 258 KB | 0.9856 | 0.9809 | 125 % |
+| reSmush.it | 245 KB | 296 KB | 0.9848 | 0.9768 | 128 % |
 
 | Photo | Source | coloa-js | SSIM | Detail | Time | reSmush.it | SSIM | Detail |
 |---|---|---|---|---|---|---|---|---|
-| average-animal | [335 KB](/compare/average-animal/source.jpg) | [365 KB](/compare/average-animal/coloa.webp) | 0.9829 | 127 % | 454 ms | [472 KB](/compare/average-animal/resmush.jpg) | 0.9846 | 122 % |
-| average-food | [572 KB](/compare/average-food/source.jpg) | [652 KB](/compare/average-food/coloa.webp) | 0.9893 | 122 % | 534 ms | [738 KB](/compare/average-food/resmush.jpg) | 0.9866 | 127 % |
-| average-interior | [220 KB](/compare/average-interior/source.jpg) | [186 KB](/compare/average-interior/coloa.webp) | 0.9880 | 129 % | 396 ms | [335 KB](/compare/average-interior/resmush.jpg) | 0.9921 | 132 % |
-| average-person | [229 KB](/compare/average-person/source.jpg) | [229 KB](/compare/average-person/coloa.webp) | 0.9839 | 127 % | 401 ms | [360 KB](/compare/average-person/resmush.jpg) | 0.9872 | 136 % |
-| detailed-city | [411 KB](/compare/detailed-city/source.jpg) | [441 KB](/compare/detailed-city/coloa.webp) | 0.9846 | 121 % | 483 ms | [551 KB](/compare/detailed-city/resmush.jpg) | 0.9858 | 114 % |
-| detailed-forest | [749 KB](/compare/detailed-forest/source.jpg) | [912 KB](/compare/detailed-forest/coloa.webp) | 0.9895 | 122 % | 610 ms | [936 KB](/compare/detailed-forest/resmush.jpg) | 0.9824 | 128 % |
-| detailed-mountains | [1018 KB](/compare/detailed-mountains/source.jpg) | [1092 KB](/compare/detailed-mountains/coloa.webp) | 0.9925 | 126 % | 643 ms | [1126 KB](/compare/detailed-mountains/resmush.jpg) | 0.9892 | 107 % |
-| detailed-wood | [874 KB](/compare/detailed-wood/source.jpg) | [993 KB](/compare/detailed-wood/coloa.webp) | 0.9924 | 119 % | 631 ms | [1043 KB](/compare/detailed-wood/resmush.jpg) | 0.9877 | 112 % |
-| simple-portrait | [179 KB](/compare/simple-portrait/source.jpg) | [171 KB](/compare/simple-portrait/coloa.webp) | 0.9907 | 121 % | 379 ms | [265 KB](/compare/simple-portrait/resmush.jpg) | 0.9930 | 123 % |
-| simple-product | [109 KB](/compare/simple-product/source.jpg) | [84 KB](/compare/simple-product/coloa.webp) | 0.9884 | 142 % | 345 ms | [202 KB](/compare/simple-product/resmush.jpg) | 0.9932 | 147 % |
+| average-animal | [335 KB](/compare/average-animal/source.jpg) | [173 KB](/compare/average-animal/coloa.webp) | 0.9809 | 129 % | 252 ms | [223 KB](/compare/average-animal/resmush.jpg) | 0.9807 | 126 % |
+| average-food | [572 KB](/compare/average-food/source.jpg) | [362 KB](/compare/average-food/coloa.webp) | 0.9893 | 120 % | 299 ms | [382 KB](/compare/average-food/resmush.jpg) | 0.9843 | 128 % |
+| average-interior | [220 KB](/compare/average-interior/source.jpg) | [110 KB](/compare/average-interior/coloa.webp) | 0.9866 | 125 % | 232 ms | [181 KB](/compare/average-interior/resmush.jpg) | 0.9897 | 135 % |
+| average-person | [229 KB](/compare/average-person/source.jpg) | [124 KB](/compare/average-person/coloa.webp) | 0.9813 | 126 % | 222 ms | [185 KB](/compare/average-person/resmush.jpg) | 0.9831 | 144 % |
+| detailed-city | [411 KB](/compare/detailed-city/source.jpg) | [217 KB](/compare/detailed-city/coloa.webp) | 0.9811 | 123 % | 301 ms | [266 KB](/compare/detailed-city/resmush.jpg) | 0.9814 | 117 % |
+| detailed-forest | [749 KB](/compare/detailed-forest/source.jpg) | [453 KB](/compare/detailed-forest/coloa.webp) | 0.9857 | 123 % | 352 ms | [451 KB](/compare/detailed-forest/resmush.jpg) | 0.9768 | 134 % |
+| detailed-mountains | [1018 KB](/compare/detailed-mountains/source.jpg) | [501 KB](/compare/detailed-mountains/coloa.webp) | 0.9872 | 128 % | 357 ms | [516 KB](/compare/detailed-mountains/resmush.jpg) | 0.9865 | 107 % |
+| detailed-wood | [874 KB](/compare/detailed-wood/source.jpg) | [497 KB](/compare/detailed-wood/coloa.webp) | 0.9878 | 121 % | 386 ms | [508 KB](/compare/detailed-wood/resmush.jpg) | 0.9843 | 115 % |
+| simple-portrait | [179 KB](/compare/simple-portrait/source.jpg) | [96 KB](/compare/simple-portrait/coloa.webp) | 0.9896 | 123 % | 192 ms | [140 KB](/compare/simple-portrait/resmush.jpg) | 0.9909 | 128 % |
+| simple-product | [109 KB](/compare/simple-product/source.jpg) | [46 KB](/compare/simple-product/coloa.webp) | 0.9867 | 132 % | 187 ms | [107 KB](/compare/simple-product/resmush.jpg) | 0.9908 | 148 % |
 
 ## Sliders
 
 Each slider lays two versions of a photo on top of each other: pick a version for
 each side, drag across the image to move the line, and zoom to 200 % or 400 % to
-see the pixels. The source is the 2400 px original, scaled by the browser; the
-other two are the files coloa-js and reSmush.it answered with.
+see the pixels.
+
+- **coloa-js** and **reSmush.it** are the files they answered with, 1280×853, unchanged.
+- **Source** is the original at its full 2400×1600. To lie over the results it is
+  scaled to their width by the browser, so zoomed in it looks sharper than they do:
+  it has more pixels to draw from. That difference is what scaling down costs, not
+  compression.
+- **Zoom** counts in pixels of the results: 100 % shows them at 1280 px wide.
 
 ### average-animal
 

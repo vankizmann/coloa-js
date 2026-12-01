@@ -5,12 +5,12 @@ import { build } from "#src/app.ts";
 import { ssim, detailEnergy } from "../tests/support/measure.ts";
 
 // Runs the photos in tests/fixtures/set through the current coloa-js, the way
-// /size?size=1920,auto answers them, and writes the results into
+// /size?size=1280,auto answers them, and writes the results into
 // docs/guide/performance.md, with each source and result for the sliders:
 //
 //   bun run performance
 //
-// SSIM and detail are measured against the source scaled to 1920 px with Lanczos
+// SSIM and detail are measured against the source scaled to 1280 px with Lanczos
 // and kept lossless.
 //
 // reSmush.it is the yardstick. It only compresses and does not scale, so it gets
@@ -45,6 +45,10 @@ const fetchResmush = async (reference : Buffer, name : string) : Promise<Buffer>
     return Buffer.from(await (await fetch(result.dest)).arrayBuffer());
 };
 
+// The output width. 1280 px rather than 1920: from a 2400 px source, compression
+// artefacts hide at 1920 px and show at 1280 px, where each pixel carries more.
+const Width = 1280;
+
 const kb = (bytes : number) => {
     return Math.round(bytes / 1024);
 };
@@ -77,7 +81,7 @@ const run = async () => {
         form.append('file', new Blob([buffer]), name);
 
         let started = performance.now();
-        let response = await app.inject({ method: 'POST', url: '/size?size=1920,auto', body: form });
+        let response = await app.inject({ method: 'POST', url: `/size?size=${Width},auto`, body: form });
 
         return {
             buffer: response.rawPayload, ms: performance.now() - started
@@ -94,9 +98,10 @@ const run = async () => {
 
         let name = basename(file, '.jpg');
         let source = await readFile(join(SetDir, file));
-        let reference = await sharp(source).resize(1920, null, { kernel: 'lanczos3' }).png().toBuffer();
+        let reference = await sharp(source).resize(Width, null, { kernel: 'lanczos3' }).png().toBuffer();
         let result = await send(source, file);
         let info = await sharp(result.buffer).metadata();
+        let original = await sharp(source).metadata();
 
         let folder = join(OutDir, name);
 
@@ -117,6 +122,7 @@ const run = async () => {
             bytes: result.buffer.length,
             ms: result.ms,
             size: `${info.width}×${info.height}`,
+            sourceSize: `${original.width}×${original.height}`,
             ssim: await ssim(result.buffer, reference),
             detail: await detailEnergy(result.buffer) / await detailEnergy(reference),
             resmush: resmush && {
@@ -177,7 +183,7 @@ const writePage = async (rows : any[], quality : number) => {
 
     let generated = [
         '<!-- results:start -->',
-        `Measured on ${new Date().toISOString().slice(0, 10)} at quality ${quality}, in one process on the development laptop. coloa-js answers with 1920×1280; the median time per photo was ${Math.round(median(rows.map((row) => row.ms)))} ms.`,
+        `Measured on ${new Date().toISOString().slice(0, 10)} at quality ${quality}, in one process on the development laptop. coloa-js answers with ${rows[0].size}; the median time per photo was ${Math.round(median(rows.map((row) => row.ms)))} ms.`,
         '',
         ...summary,
         '',
@@ -187,8 +193,14 @@ const writePage = async (rows : any[], quality : number) => {
         '',
         'Each slider lays two versions of a photo on top of each other: pick a version for',
         'each side, drag across the image to move the line, and zoom to 200 % or 400 % to',
-        'see the pixels. The source is the 2400 px original, scaled by the browser; the',
-        'other two are the files coloa-js and reSmush.it answered with.',
+        'see the pixels.',
+        '',
+        `- **coloa-js** and **reSmush.it** are the files they answered with, ${rows[0].size}, unchanged.`,
+        `- **Source** is the original at its full ${rows[0].sourceSize}. To lie over the results it is`,
+        '  scaled to their width by the browser, so zoomed in it looks sharper than they do:',
+        '  it has more pixels to draw from. That difference is what scaling down costs, not',
+        '  compression.',
+        `- **Zoom** counts in pixels of the results: 100 % shows them at ${Width} px wide.`,
         '',
         ...sliders,
         '<!-- results:end -->',

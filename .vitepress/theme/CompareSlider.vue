@@ -49,9 +49,23 @@ const file = (key : string) => {
     return withBase(`/compare/${props.name}/${versions[key].file}`);
 };
 
+// Zoom levels count in pixels of the result, whatever width it has; until the
+// image has loaded, 1280 px is assumed.
+const natural = ref(1280);
+
 const width = computed(() => {
-    return zoom.value === 0 ? '100%' : `${1920 * zoom.value}px`;
+    return zoom.value === 0 ? '100%' : `${natural.value * zoom.value}px`;
 });
+
+// Measured from a result; the source is the larger original, scaled by the browser.
+const measure = (event : any) => {
+
+    if ( rightKey.value === 'source' ) {
+        return;
+    }
+
+    natural.value = event.target.naturalWidth || natural.value;
+};
 
 const move = (event : any) => {
 
@@ -89,7 +103,7 @@ const start = (event : any) => {
         <div ref="view" class="compare-slider__view">
             <div ref="stage" class="compare-slider__stage" :class="{ pixelated: zoom >= 2 }" :style="{ width }" @pointerdown="start" @pointermove="move" @pointerup="dragging = false" @pointercancel="dragging = false">
                 <img :src="file(leftKey)" :alt="versions[leftKey].label" draggable="false">
-                <img class="compare-slider__right" :src="file(rightKey)" :alt="versions[rightKey].label" draggable="false" :style="{ clipPath: `inset(0 0 0 ${split}%)` }">
+                <img class="compare-slider__right" :src="file(rightKey)" @load="measure" :alt="versions[rightKey].label" draggable="false" :style="{ clipPath: `inset(0 0 0 ${split}%)` }">
                 <div class="compare-slider__line" :style="{ left: `${split}%` }"></div>
             </div>
         </div>

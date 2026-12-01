@@ -56,9 +56,30 @@ docker compose up                 # the released image from Docker Hub
 docker build -t coloa-js .        # an image from the working copy
 ```
 
-`docker-compose.yml` runs `kizmann/coloa-js:1`, the newest 1.x release. The image
+`docker-compose.yml` runs `kizmann/coloa-js:latest`, the newest release. The image
 installs its packages with Bun inside Linux, builds `public/llms.txt` from the docs and
 runs on `node:24-slim`. Stop it with `docker compose stop`: running jobs finish first.
+
+## Performance page
+
+`bun run performance` runs the photos in `tests/fixtures/set/` through the current code
+at `size=1280,auto` and rewrites the results on the
+[Performance](/guide/performance) page. It also writes the images the sliders show, one
+folder per photo in `docs/public/compare/`:
+
+| File | What it is |
+|---|---|
+| `source.jpg` | the original from `tests/fixtures/set/`, unchanged, 2400×1600 |
+| `coloa.webp` | what coloa-js answers, 1280 px wide |
+| `resmush.jpg` | what reSmush.it answers for the same photo, 1280 px wide |
+
+reSmush.it is only asked for photos without a `resmush.jpg`; `bun run performance
+--resmush` asks it again for all of them, which needs the network. The output width is
+the constant `Width` at the top of `scripts/performance.ts`.
+
+The example slider on the home page uses the files of `average-person`, so a run changes
+it too. Run the script after any change to the image handling, so the page and the
+sliders show the current state.
 
 ## Release
 

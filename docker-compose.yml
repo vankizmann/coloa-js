@@ -1,7 +1,7 @@
 services:
   coloa:
     # A released image from Docker Hub; replace with "build: ." to build locally.
-    image: kizmann/coloa-js:1
+    image: kizmann/coloa-js:latest
     container_name: coloa-js
     restart: always
     ports:

@@ -45,8 +45,9 @@ coloa-js/
 │   └── yolo26n.onnx            # exported once by scripts/export-weights.py
 ├── scripts/
 │   ├── export-weights.py       # YOLO26n → ONNX at 480 px, run in Docker
-│   ├── performance.ts          # runs the photo set through coloa-js, writes the Performance page
+│   ├── performance.ts          # runs the photo set through coloa-js, writes the Performance page and its slider images
 │   └── llms.ts                 # joins the docs pages for using coloa into the text of /llms.txt
+├── assets/                     # logos for the README, like pico-js and nano-ui; the docs use docs/public
 ├── storage/                    # /get results, not in git
 ├── Dockerfile
 └── docker-compose.yml
