@@ -111,7 +111,7 @@ see the pixels.
 ## Comparison with other tools
 
 Measured once while choosing the settings, on 2026-11-30 and 2026-12-01, against
-reSmush.it, Python coloa (coloa.vanki.de and its code in Docker) and PHP Imagick. The
+reSmush.it, Python coloa (the live coloa server and its code in Docker) and PHP Imagick. The
 scripts of these runs are no longer in the repository; the numbers stay as a record of
 why coloa-js is set up the way it is.
 

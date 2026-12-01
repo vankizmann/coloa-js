@@ -71,6 +71,9 @@ const developmentItems = [
         text: 'Setup', link: '/development/setup',
     },
     {
+        text: 'Comparison', link: '/development/comparison',
+    },
+    {
         text: 'Plan', link: '/development/plan',
     },
     {
