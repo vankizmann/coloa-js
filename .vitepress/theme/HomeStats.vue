@@ -33,42 +33,36 @@ const stats = [
 .home-stats__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 16px;
 }
 
+/* The cards look like the VitePress feature cards on the nano-ui home page:
+ * the soft background with a matching border, 12 px corners, 24 px padding,
+ * and the title over 14 px text, aligned left. The title is 21 px instead of
+ * 16 px, so the numbers stand out. */
 .home-stats__card {
-    padding: 36px 24px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    transition: transform 0.25s ease;
-}
-
-.dark .home-stats__card {
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-}
-
-.home-stats__card:hover {
-    transform: translateY(-2px);
+    padding: 24px;
+    border: 1px solid var(--vp-c-bg-soft);
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+    text-align: left;
+    transition: border-color 0.25s, background-color 0.25s;
 }
 
 .home-stats__card strong {
     display: block;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 28px;
     color: var(--vp-c-text-1);
 }
 
 .home-stats__card span {
     display: block;
-    margin-top: 8px;
+    padding-top: 8px;
     font-size: 14px;
-    line-height: 1.4;
+    font-weight: 500;
+    line-height: 24px;
     color: var(--vp-c-text-2);
 }
 
