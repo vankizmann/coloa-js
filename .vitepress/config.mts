@@ -187,7 +187,7 @@ const expectationRows = (md : any) => {
 export default defineConfig({
     base: base,
     srcDir: 'docs',
-    title: 'coloa',
+    title: 'coloa-js',
     description: 'Image API to resize, crop and compress images to WebP.',
     cleanUrls: true,
     lastUpdated: true,
